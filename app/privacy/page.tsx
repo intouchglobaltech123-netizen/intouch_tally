@@ -2,7 +2,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Privacy Policy | Intouch', alternates: { canonical: '/privacy' } };
+const title = 'Privacy Policy | Intouch';
+const description = 'How Intouch collects, uses and protects the details you submit through the TallyPrime enquiry and demo forms on this website.';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: '/privacy' },
+  openGraph: { type: 'website', url: '/privacy', siteName: SITE.name, title, description },
+};
 
 // NOTE: Placeholder summary — replace with Intouch's full, legally reviewed policy before launch.
 export default function Privacy() {
