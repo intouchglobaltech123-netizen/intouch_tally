@@ -1,7 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Terms & Conditions | Intouch', alternates: { canonical: '/terms' } };
+const title = 'Terms & Conditions | Intouch';
+const description = 'Terms for using the Intouch website, including product information, illustrative visuals and TallyPrime and Livekeeping trademarks.';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: '/terms' },
+  openGraph: { type: 'website', url: '/terms', siteName: SITE.name, title, description },
+};
 
 // NOTE: Placeholder summary — replace with Intouch's full, legally reviewed terms before launch.
 export default function Terms() {

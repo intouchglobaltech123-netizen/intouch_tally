@@ -19,6 +19,12 @@ export const metadata: Metadata = {
     description: 'Explore TallyPrime with Intouch. Request a demo or pricing information.',
     images: [{ url: '/logo.png', width: 413, height: 120, alt: 'Intouch Globaltech' }],
   },
+  twitter: { card: 'summary' },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
   icons: { icon: '/logo.png' },
 };
 
@@ -33,6 +39,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: preScript }} />
+        {/* Crawlers and browsers without JavaScript: show reveal-on-scroll content and skip the intro overlay. */}
+        <noscript>
+          <style>{'.rv{opacity:1!important;transform:none!important}#pre{display:none!important}'}</style>
+        </noscript>
       </head>
       <body>{children}</body>
     </html>
